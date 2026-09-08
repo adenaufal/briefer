@@ -1,0 +1,11 @@
+{
+  "name": "briefer",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public --project-name briefer"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Briefer — Logo design brief in ten minutes</title>
+<meta name="description" content="Fill in a short form, drag nine style sliders between two birds, add references, and download a designer-ready logo brief as PDF. No account, nothing stored.">
+<link rel="canonical" href="https://briefer.adenaufal.com/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Ade Naufal">
+<meta name="theme-color" content="#f6f6f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Crect x='12' y='30' width='40' height='4' rx='2' fill='%23c4c4c0'/%3E%3Crect x='34' y='23' width='18' height='18' rx='3' fill='%231b6fb5'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Briefer">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://briefer.adenaufal.com/">
+<meta property="og:title" content="Briefer — Logo design brief in ten minutes">
+<meta property="og:description" content="Fill in, drag nine style sliders, download a designer-ready PDF. No account, nothing stored.">
+<meta property="og:image" content="https://briefer.adenaufal.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Briefer — a style slider between two birds, Feminine to Masculine">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Briefer — Logo design brief in ten minutes">
+<meta name="twitter:description" content="Fill in, drag nine style sliders, download a designer-ready PDF. No account, nothing stored.">
+<meta name="twitter:image" content="https://briefer.adenaufal.com/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Briefer","url":"https://briefer.adenaufal.com/","applicationCategory":"DesignApplication","operatingSystem":"Any","description":"Logo design brief tool: fill in a form, drag nine style sliders, download a PDF.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ade Naufal","url":"https://adenaufal.com"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6f4;--surface:#fff;--ink:#141414;--muted:#6f6f6b;--line:#e4e4e0;--line-strong:#c9c9c4;
+  --accent:#141414;--accent-ink:#fff;--danger:#b42318;--radius:8px;--blue:#1b6fb5;--track:#c4c4c0;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.55 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,figure{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(246,246,244,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:600;letter-spacing:-.01em}
+.brand small{font-weight:400;color:var(--muted);margin-left:8px}
+.actions{display:flex;gap:8px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:var(--radius);padding:8px 14px;cursor:pointer;line-height:1.2;white-space:nowrap;transition:opacity .15s,transform .08s}
+.btn:hover{opacity:.9}.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{background:#fff;opacity:1}
+.link{border:0;background:none;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+
+/* layout */
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;max-width:1280px;margin:0 auto;padding:32px 20px 96px}
+@media (max-width:900px){.app{grid-template-columns:1fr;padding-bottom:120px}.actions .ghost span{display:none}}
+@media (max-width:560px){
+  .top{flex-wrap:wrap;padding:12px 16px;gap:6px 8px}
+  .brand{width:100%;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;row-gap:2px}
+  .brand small{margin-left:0}
+  .actions{width:100%;justify-content:flex-end}
+}
+
+/* form */
+.form section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px}
+.form h2{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;margin-bottom:18px}
+.form h2 span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:500}
+label.f{display:block;margin-bottom:16px}
+label.f>span,legend{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+label.f em{font-style:normal;color:var(--muted);font-weight:400}
+input[type=text],textarea{width:100%;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff;padding:9px 11px;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea{resize:vertical;min-height:42px}
+input[type=text]:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,20,.08)}
+fieldset{border:0;padding:0;margin:0 0 16px}
+.hint{color:var(--muted);font-size:13px;margin:-2px 0 10px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:999px;padding:6px 12px 6px 8px;cursor:pointer;user-select:none;background:#fff;transition:border-color .15s,background .15s}
+.chip input{position:absolute;opacity:0;width:0;height:0}
+.chip i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}
+.chip:has(input:checked){border-color:var(--ink);background:var(--ink);color:#fff}
+.chip:has(input:focus-visible){box-shadow:0 0 0 3px rgba(20,20,20,.15)}
+.chip.plain{padding-left:12px}
+
+/* sliders */
+.slider{display:grid;grid-template-columns:52px 92px 1fr 92px 52px;align-items:center;gap:12px;padding:8px 0}
+.bird{display:block;width:52px;height:52px;object-fit:contain}
+.slider span{font-size:15px;text-align:right}
+.slider span:last-child{text-align:left}
+.slider input{width:100%;margin:0;-webkit-appearance:none;appearance:none;background:transparent;height:24px;cursor:pointer}
+.slider input::-webkit-slider-runnable-track{height:3px;background:var(--track);border-radius:2px}
+.slider input::-moz-range-track{height:3px;background:var(--track);border-radius:2px}
+.slider input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:2px;background:var(--blue);border:0;margin-top:-6.5px;transition:transform .1s}
+.slider input::-moz-range-thumb{width:16px;height:16px;border-radius:2px;background:var(--blue);border:0}
+.slider input:active::-webkit-slider-thumb{transform:scale(1.15)}
+.slider input:focus-visible{outline:none}
+.slider input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(27,111,181,.3)}
+@media (max-width:480px){.slider{grid-template-columns:34px 66px 1fr 66px 34px;gap:6px}.slider span{font-size:13px}.slider .bird{width:34px;height:34px}}
+
+/* images */
+.drop{display:block;border:1px dashed var(--line-strong);border-radius:var(--radius);padding:14px;text-align:center;color:var(--muted);cursor:pointer;font-size:14px}
+.drop:hover{border-color:var(--ink);color:var(--ink)}
+.drop input{display:none}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px}
+.imgs figure{position:relative}
+.imgs img{aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.imgs input{margin-top:6px;font-size:13px;padding:6px 8px}
+.imgs button{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(20,20,20,.75);color:#fff;cursor:pointer;line-height:1}
+.foot{color:var(--muted);font-size:13px;padding:0 4px}
+
+/* preview document */
+.preview{min-width:0}
+@media (min-width:901px){.preview{position:sticky;top:72px;max-height:calc(100vh - 96px);overflow:auto;border-radius:12px}}
+.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:48px 44px;font-size:13.5px;line-height:1.55}
+.doc .kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.doc h1{font-size:24px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.doc .meta{color:var(--muted);margin-top:6px}
+.doc header{padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:8px}
+.doc h2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:28px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.doc section{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.doc section:last-child{border-bottom:0}
+.doc h3{font-size:13px;font-weight:500;color:var(--muted)}
+.doc p{white-space:pre-wrap}
+.doc ul{padding-left:18px}
+.doc .ai{margin-top:20px;border:1px solid var(--ink);border-radius:8px;padding:6px 18px}
+.doc .ai section{grid-template-columns:130px 1fr}
+.doc .ai-tag{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin:12px 0 4px}
+.doc .sl{display:grid;grid-template-columns:34px 80px 1fr 80px 34px;gap:10px;align-items:center;padding:4px 0;font-size:12.5px}
+.doc .bird{width:34px;height:34px}
+.doc .sl span{text-align:right}
+.doc .sl span:last-child{text-align:left}
+.doc .track{position:relative;height:3px;background:var(--track);border-radius:2px}
+.doc .track i{position:absolute;top:-5px;width:13px;height:13px;margin-left:-6.5px;border-radius:2px;background:var(--blue)}
+.doc .swatches{display:flex;flex-wrap:wrap;gap:8px 14px}
+.doc .swatches span{display:inline-flex;align-items:center;gap:6px}
+.doc .swatches i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.doc .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.doc figure img{aspect-ratio:1;object-fit:cover;border:1px solid var(--line);border-radius:4px}
+.doc figcaption{font-size:11.5px;color:var(--muted);margin-top:4px}
+.doc .empty{color:var(--muted);text-align:center;padding:40px 0}
+@media (max-width:600px){.doc{padding:28px 20px}.doc section{grid-template-columns:1fr;gap:4px}.doc .ai section{grid-template-columns:1fr}}
+
+/* dialog */
+dialog{border:0;border-radius:12px;padding:0;width:min(440px,calc(100vw - 32px));box-shadow:0 24px 64px rgba(0,0,0,.18)}
+dialog::backdrop{background:rgba(20,20,20,.35)}
+dialog form{padding:24px}
+dialog h2{font-size:17px;font-weight:600;margin-bottom:16px}
+dialog select{width:100%;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff;padding:9px 11px}
+dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+dialog .note{font-size:12.5px;color:var(--muted);margin:-6px 0 16px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.err{background:var(--danger)}
+
+/* print: only the document */
+@media print{
+  @page{size:A4;margin:16mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .top,.form,.toast,dialog{display:none!important}
+  .app{display:block;padding:0;max-width:none}
+  .preview{position:static;max-height:none;overflow:visible}
+  .doc{border:0;border-radius:0;padding:0}
+  .doc section,.doc figure,.doc .sl{break-inside:avoid}
+  .doc h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Briefer <small>Logo design brief</small> <a class="link" href="about" style="margin-left:10px;font-weight:400;font-size:13px">About</a></div>
+  <div class="actions">
+    <button type="button" class="btn ghost" id="btnAi" hidden>⚙ <span>AI settings</span></button>
+    <button type="button" class="btn ghost" id="btnGen" hidden>✦ <span>Generate with AI</span></button>
+    <button type="button" class="btn" id="btnPdf">Download PDF</button>
+  </div>
+</header>
+
+<main class="app">
+  <form id="form" class="form" autocomplete="off" novalidate>
+
+    <section>
+      <h2><span>1</span>Background</h2>
+      <label class="f"><span>Name to incorporate in the logo</span><input type="text" data-k="name" placeholder="e.g. WarriorBabe"></label>
+      <label class="f"><span>Slogan <em>(optional)</em></span><input type="text" data-k="slogan" placeholder="Leave empty if none"></label>
+      <label class="f"><span>Describe your organization and target audience</span><textarea data-k="desc" rows="6" placeholder="What do you do? Who do you serve? What should the logo say about you? Where will it be used?"></textarea></label>
+      <label class="f"><span>Industry</span><input type="text" data-k="industry" list="industries" placeholder="Choose or type"></label>
+      <datalist id="industries"></datalist>
+    </section>
+
+    <section>
+      <h2><span>2</span>Visual style</h2>
+      <fieldset><legend>Colors to explore</legend><div class="chips" id="colors"></div></fieldset>
+      <label class="f"><span>Other color requirements <em>(optional)</em></span><textarea data-k="colorNotes" rows="2" placeholder="e.g. Keep the logo neutral; pink lives outside the logo"></textarea></label>
+      <fieldset>
+        <legend>Style attributes</legend>
+        <p class="hint">Drag each handle toward the word that fits. Middle means no preference.</p>
+        <div id="sliders"></div>
+      </fieldset>
+      <label class="f"><span>Design inspiration <em>(optional)</em></span><textarea data-k="inspiration" rows="3" placeholder="Brands or logos you like and why. Links welcome."></textarea></label>
+      <fieldset>
+        <legend>Reference images <em style="font-style:normal;color:var(--muted);font-weight:400">(optional)</em></legend>
+        <label class="drop">Click to add images<input type="file" id="files" accept="image/*" multiple></label>
+        <div class="imgs" id="imgs"></div>
+      </fieldset>
+    </section>
+
+    <section>
+      <h2><span>3</span>Deliverables</h2>
+      <fieldset><legend>What do you need?</legend><div class="chips" id="deliv"></div></fieldset>
+      <label class="f"><span>Other notes <em>(optional)</em></span><textarea data-k="notes" rows="3" placeholder="Deadline, file formats, anything else"></textarea></label>
+    </section>
+
+    <p class="foot">Saved in this browser as you type. <button type="button" class="link" id="btnReset">Clear form</button> · <a class="link" href="about">About Briefer</a></p>
+  </form>
+
+  <aside class="preview"><article id="doc" class="doc"></article></aside>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="aiForm">
+    <h2>AI settings</h2>
+    <label class="f"><span>Provider</span><select id="provider"></select></label>
+    <label class="f"><span>Model</span><input type="text" id="model" list="models"></label>
+    <datalist id="models"></datalist>
+    <label class="f"><span>API key</span><input type="text" id="key" style="-webkit-text-security:disc" placeholder="Paste your key"></label>
+    <p class="note">The key stays in this browser. It is sent to the provider through this site's proxy only when you click Generate. Nothing is stored on the server.</p>
+    <label class="f"><span>Brief language</span><select id="lang"><option value="English">English</option><option value="Bahasa Indonesia">Bahasa Indonesia</option></select></label>
+    <div class="row"><button type="button" class="btn ghost" id="dlgCancel">Cancel</button><button type="submit" class="btn">Save</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+
+<script>
+'use strict';
+const SLIDERS=[['Feminine','Masculine'],['Young','Mature'],['Luxury','Economical'],['Modern','Classic'],['Playful','Serious'],['Loud','Quiet'],['Simple','Complex'],['Subtle','Obvious'],['Organic','Geometric']];
+const COLORS={'Blue':'#2563eb','Aqua':'#06b6d4','Green':'#16a34a','Yellow':'#facc15','Orange':'#f97316','Red':'#dc2626','Pink':'#ec4899','Purple':'#7c3aed','Brown':'#92400e','Grey':'#9ca3af','Dark neutrals':'#1f2937','Light neutrals':'#f3f4f6','Designers choose':'conic-gradient(#f43f5e,#f59e0b,#22c55e,#3b82f6,#a855f7,#f43f5e)'};
+const DELIV=['Logo','Business card','Brand guide','Social media kit','Stationery','Packaging','Website','Other'];
+const INDUSTRIES=['Accounting & Financial','Agriculture','Animals & Pets','Architectural','Art & Design','Attorney & Law','Automotive','Bar & Nightclub','Business & Consulting','Child Care','Cleaning & Maintenance','Communications','Community & Non-Profit','Computer','Construction','Cosmetics & Beauty','Dental','Education','Entertainment & The Arts','Environmental','Fashion','Floral','Food & Drink','Home Furnishing','Industrial','Internet','Landscaping','Medical & Pharmaceutical','Photography','Physical Fitness','Political','Real Estate & Mortgage','Religious','Restaurant','Retail','Security','Spa & Esthetics','Sport','Technology','Travel & Hotel','Wedding Service'];
+const PROVIDERS={
+  openai:{label:'OpenAI',models:['gpt-5.6-sol','gpt-5.6-terra']},
+  anthropic:{label:'Claude (Anthropic)',models:['claude-opus-5','claude-sonnet-5']},
+  gemini:{label:'Gemini (Google)',models:['gemini-3.1-pro-preview','gemini-3.7-flash']},
+  deepseek:{label:'DeepSeek',models:['deepseek-v4-pro','deepseek-v4-flash']},
+};
+
+/* ---------- bird illustrations (public/birds/*.png), one per slider pole ---------- */
+const bird=name=>`<img class="bird" src="birds/${name.toLowerCase()}.png" alt="" width="160" height="160">`;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const blank=()=>({name:'',slogan:'',desc:'',industry:'',colors:[],colorNotes:'',sliders:SLIDERS.map(()=>0),inspiration:'',images:[],deliverables:[],notes:'',ai:null});
+const load=(k,d)=>{try{return Object.assign(d,JSON.parse(localStorage.getItem(k))||{})}catch{return d}};
+let state=load('briefer',blank());
+if(!Array.isArray(state.sliders)||state.sliders.length!==SLIDERS.length)state.sliders=SLIDERS.map(()=>0);
+let ai=load('briefer.ai',{provider:'openai',model:'',key:'',lang:'English'});
+if(!ai.model)ai.model=PROVIDERS[ai.provider].models[0];
+
+function save(){try{localStorage.setItem('briefer',JSON.stringify(state))}catch{toast('Could not autosave. Images may be too large for this browser.',true)}}
+let toastT;function toast(m,err){const t=$('#toast');t.textContent=m;t.classList.toggle('err',!!err);t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,err?5000:2500)}
+
+/* ---------- build form ---------- */
+const form=$('#form');
+$('#industries').innerHTML=INDUSTRIES.map(i=>`<option value="${esc(i)}">`).join('');
+$('#colors').innerHTML=Object.entries(COLORS).map(([n,c])=>`<label class="chip"><input type="checkbox" name="colors" value="${esc(n)}"><i style="background:${c}"></i>${esc(n)}</label>`).join('');
+$('#deliv').innerHTML=DELIV.map(n=>`<label class="chip plain"><input type="checkbox" name="deliverables" value="${esc(n)}">${esc(n)}</label>`).join('');
+$('#sliders').innerHTML=SLIDERS.map((p,i)=>`<div class="slider">${bird(p[0])}<span>${p[0]}</span><input type="range" min="-5" max="5" step="1" data-s="${i}" aria-label="${p[0]} to ${p[1]}"><span>${p[1]}</span>${bird(p[1])}</div>`).join('');
+
+function hydrate(){
+  form.querySelectorAll('[data-k]').forEach(el=>el.value=state[el.dataset.k]||'');
+  form.querySelectorAll('[data-s]').forEach(el=>el.value=state.sliders[+el.dataset.s]);
+  form.querySelectorAll('[name=colors]').forEach(el=>el.checked=state.colors.includes(el.value));
+  form.querySelectorAll('[name=deliverables]').forEach(el=>el.checked=state.deliverables.includes(el.value));
+  renderImages();
+}
+function renderImages(){
+  $('#imgs').innerHTML=state.images.map((im,i)=>`<figure><img src="${im.src}" alt=""><button type="button" data-rm="${i}" aria-label="Remove image">×</button><input type="text" data-img="${i}" value="${esc(im.note)}" placeholder="Why this one?"></figure>`).join('');
+}
+
+form.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.k!=null)state[t.dataset.k]=t.value;
+  else if(t.dataset.s!=null)state.sliders[+t.dataset.s]=+t.value;
+  else if(t.dataset.img!=null)state.images[+t.dataset.img].note=t.value;
+  else if(t.name==='colors'||t.name==='deliverables')state[t.name]=[...form.querySelectorAll(`[name=${t.name}]:checked`)].map(x=>x.value);
+  else return;
+  save();render();
+});
+form.addEventListener('click',e=>{
+  const b=e.target.closest('[data-rm]');if(!b)return;
+  state.images.splice(+b.dataset.rm,1);save();renderImages();render();
+});
+$('#files').addEventListener('change',async e=>{
+  for(const f of e.target.files){
+    if(!f.type.startsWith('image/'))continue;
+    try{state.images.push({name:f.name,note:'',src:await shrink(f)})}catch{toast(`Could not read ${f.name}`,true)}
+  }
+  e.target.value='';save();renderImages();render();
+});
+function shrink(file){
+  return new Promise((res,rej)=>{
+    const img=new Image();const url=URL.createObjectURL(file);
+    img.onload=()=>{const r=Math.min(1,1200/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/webp',.85))};
+    img.onerror=()=>{URL.revokeObjectURL(url);rej()};
+    img.src=url;
+  });
+}
+$('#btnReset').addEventListener('click',()=>{
+  if(!confirm('Clear all answers and the generated brief?'))return;
+  state=blank();save();hydrate();render();
+});
+
+/* ---------- preview document ---------- */
+function render(){
+  const s=state,a=s.ai;
+  const doc=$('#doc');
+  const filled=s.name||s.desc||s.colors.length||s.images.length||s.sliders.some(v=>v);
+  if(!filled&&!a){doc.innerHTML='<p class="empty">Your brief appears here as you fill in the form.</p>';return}
+  const title=(a&&a.title)||(s.name?`${s.name} — Logo design brief`:'Logo design brief');
+  const date=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+  const sec=(h,b)=>b?`<section><h3>${esc(h)}</h3><div>${b}</div></section>`:'';
+  const p=t=>t?`<p>${esc(t)}</p>`:'';
+  const ul=x=>Array.isArray(x)&&x.length?`<ul>${x.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:'';
+  const aiHtml=a?`<div class="ai"><span class="ai-tag">Brief summary</span>
+    ${sec('Summary',p(a.summary))}${sec('Target audience',p(a.audience))}${sec('Brand personality',p(a.personality))}
+    ${sec('Visual direction',p(a.visualDirection))}${sec('Color direction',p(a.colorDirection))}
+    ${sec('Must have',ul(a.mustHave))}${sec('Avoid',ul(a.avoid))}${sec('Open questions',ul(a.questions))}</div>`:'';
+  const sliders=SLIDERS.map((pr,i)=>`<div class="sl">${bird(pr[0])}<span>${pr[0]}</span><div class="track"><i style="left:${(s.sliders[i]+5)*10}%"></i></div><span>${pr[1]}</span>${bird(pr[1])}</div>`).join('');
+  const colors=s.colors.length?`<div class="swatches">${s.colors.map(n=>`<span><i style="background:${COLORS[n]||'#ddd'}"></i>${esc(n)}</span>`).join('')}</div>`:'';
+  const imgs=s.images.length?`<div class="grid">${s.images.map(im=>`<figure><img src="${im.src}" alt=""><figcaption>${esc(im.note||im.name)}</figcaption></figure>`).join('')}</div>`:'';
+  doc.innerHTML=`<header><p class="kicker">Logo design brief</p><h1>${esc(title)}</h1><p class="meta">${esc([s.industry,date].filter(Boolean).join(' · '))}</p></header>
+    ${aiHtml}
+    <h2>Background</h2>
+    ${sec('Name in the logo',p(s.name))}${sec('Slogan',p(s.slogan))}${sec('Organization and audience',p(s.desc))}
+    <h2>Visual style</h2>
+    ${sec('Colors to explore',colors)}${sec('Other color requirements',p(s.colorNotes))}${sec('Style attributes',sliders)}
+    ${sec('Design inspiration',p(s.inspiration))}${sec('Reference images',imgs)}
+    <h2>Deliverables</h2>
+    ${sec('Needed',p(s.deliverables.join(', ')))}${sec('Other notes',p(s.notes))}`;
+}
+
+/* ---------- PDF ---------- */
+$('#btnPdf').addEventListener('click',()=>{
+  document.title=(state.name?`${state.name} - `:'')+'Logo design brief';
+  window.print();
+  document.title='Briefer';
+});
+
+/* ---------- AI settings (designer only: open the site with ?ai) ---------- */
+const AI_ON=new URLSearchParams(location.search).has('ai');
+if(AI_ON){$('#btnAi').hidden=false;$('#btnGen').hidden=false}
+const dlg=$('#dlg');
+$('#provider').innerHTML=Object.entries(PROVIDERS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
+function fillModels(){$('#models').innerHTML=PROVIDERS[$('#provider').value].models.map(m=>`<option value="${m}">`).join('')}
+$('#provider').addEventListener('change',()=>{fillModels();$('#model').value=PROVIDERS[$('#provider').value].models[0]});
+function openDlg(){$('#provider').value=ai.provider;fillModels();$('#model').value=ai.model;$('#key').value=ai.key;$('#lang').value=ai.lang;dlg.showModal()}
+$('#btnAi').addEventListener('click',openDlg);
+$('#dlgCancel').addEventListener('click',()=>dlg.close());
+$('#aiForm').addEventListener('submit',()=>{
+  ai={provider:$('#provider').value,model:$('#model').value.trim()||PROVIDERS[$('#provider').value].models[0],key:$('#key').value.trim(),lang:$('#lang').value};
+  try{localStorage.setItem('briefer.ai',JSON.stringify(ai))}catch{}
+  toast('Settings saved');
+});
+
+/* ---------- generate ---------- */
+const SYSTEM=lang=>`You are a senior brand strategist. Turn a client's raw answers into a clear logo design brief that a designer can act on. Write in ${lang}.
+Return ONLY a JSON object, no markdown, no commentary, with exactly these keys:
+"title" (short project title), "summary" (2-3 sentences), "audience" (2-3 sentences), "personality" (2-3 sentences that translate the style sliders into brand character), "visualDirection" (2-4 sentences: logotype vs mark, typography feel, shapes, how it must scale and extend), "colorDirection" (1-3 sentences), "mustHave" (array of short strings), "avoid" (array of short strings), "questions" (array of short open questions for the client, may be empty).
+Rules: use only facts the client gave. Do not invent names, products, competitors or constraints. If something important is missing, put a question in "questions" instead of guessing. Style sliders run from -5 (fully the left word) to +5 (fully the right word); 0 means no preference and should not be over-interpreted.`;
+
+function userPrompt(){
+  const s=state;
+  const sl=SLIDERS.map((p,i)=>`${p[0]} (-5) … ${p[1]} (+5): ${s.sliders[i]>0?'+':''}${s.sliders[i]}`).join('\n');
+  return `CLIENT ANSWERS
+Name to incorporate in the logo: ${s.name||'(empty)'}
+Slogan: ${s.slogan||'(none)'}
+Industry: ${s.industry||'(empty)'}
+Organization and target audience:
+${s.desc||'(empty)'}
+
+Colors to explore: ${s.colors.join(', ')||'(none chosen)'}
+Other color requirements: ${s.colorNotes||'(none)'}
+
+Style attributes:
+${sl}
+
+Design inspiration: ${s.inspiration||'(none)'}
+Reference images: ${s.images.length?s.images.map(i=>`- ${i.name}${i.note?': '+i.note:''}`).join('\n'):'(none)'}
+
+Deliverables: ${s.deliverables.join(', ')||'(not specified)'}
+Other notes: ${s.notes||'(none)'}`;
+}
+function parseJson(t){
+  t=String(t).trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');
+  const a=t.indexOf('{'),b=t.lastIndexOf('}');
+  if(a<0||b<0)throw new Error('no JSON in reply');
+  return JSON.parse(t.slice(a,b+1));
+}
+$('#btnGen').addEventListener('click',async()=>{
+  if(!ai.key){toast('Add your API key first',true);openDlg();return}
+  if(!state.name.trim()||!state.desc.trim()){toast('Fill in the name and the description first',true);return}
+  const b=$('#btnGen');b.disabled=true;const old=b.innerHTML;b.innerHTML='Generating…';
+  try{
+    const r=await fetch('/api/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({provider:ai.provider,model:ai.model,apiKey:ai.key,system:SYSTEM(ai.lang),user:userPrompt()})});
+    const j=await r.json().catch(()=>({error:`HTTP ${r.status}`}));
+    if(!r.ok)throw new Error(j.error||`HTTP ${r.status}`);
+    state.ai=parseJson(j.text);
+    save();render();toast('Brief generated');
+  }catch(e){toast(`AI failed: ${e.message}`,true)}
+  finally{b.disabled=false;b.innerHTML=old}
+});
+
+hydrate();render();
+</script>
+</body>
+</html>
