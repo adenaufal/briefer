@@ -174,6 +174,7 @@ dialog .note{font-size:12.5px;color:var(--muted);margin:-6px 0 16px}
 .rng b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid var(--blue);border-radius:3px;background:#fff;pointer-events:none}
 .rng input{position:relative;z-index:1}
 .slider.off{background:#fdf3e1;border-radius:8px}
+.unplaced{margin:0 0 6px;padding:8px 10px;border-radius:8px;background:#fdf3e1;color:#7a4b00;font-size:13px}
 .row-ai{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:-4px}
 .row-ai .hint{margin:0}
 .sugg{display:flex;flex-direction:column;gap:6px;margin-top:12px}
@@ -480,6 +481,8 @@ const isCheck=()=>location.hash==='#check';
 const pct=v=>(v+5)*10;
 // Signed steps from where the concept sits to where the brief sits. 0 when on target or when the brief has no preference.
 const gapOf=(c,i)=>{const t=state.sliders[i],d=t-c.sliders[i];return t&&Math.abs(d)>=2?d:0};
+// Handles start at the brief, so an untouched concept would read as "on target". Placed means the client moved at least one handle.
+const placed=c=>c.placed??c.sliders.some((v,i)=>v!==state.sliders[i]);
 const side=p=>SLIDERS[p.axis][p.toward==='left'?0:1];
 // A pick only counts while its quote is still, word for word, in the client's feedback.
 const hasQuote=(c,q)=>!!q&&c.words.toLowerCase().includes(q.toLowerCase());
@@ -520,6 +523,7 @@ function renderConcepts(){
     <fieldset><legend>Is this the right direction?</legend><div class="chips">${Object.entries(VERDICTS).map(([k,v])=>`<label class="chip plain"><input type="radio" name="verdict${ci}" value="${k}" data-cv${c.verdict===k?' checked':''}>${v}</label>`).join('')}</div></fieldset>
     <fieldset><legend>Where does this concept sit?</legend>
       <p class="hint">Each handle starts at your brief. Move it to where this concept actually feels. Rows 2 or more steps away from the brief turn yellow.</p>
+      ${set&&!placed(c)?'<p class="unplaced" data-np>No handle moved yet. Until you move one, the note says the sliders are not placed.</p>':''}
       ${SLIDERS.map((_,i)=>sliderRow(c,i)).join('')}</fieldset>
     <label class="f"><span>In your own words <em>(optional)</em></span><textarea data-cw rows="3" placeholder="What feels off? Write it the way you would say it in chat.">${esc(c.words)}</textarea></label>
     <div class="row-ai"><button type="button" class="btn ghost" data-find>✦ Find the axes</button><span class="hint">AI points to the sliders your words mean. Your words stay as written.</span></div>
@@ -550,7 +554,7 @@ function renderNote(){
       const {moves,extra}=review(c);
       return `<h2>${esc(c.name)}</h2><div class="cn"><figure><img src="${c.src}" alt=""></figure><div>
         ${c.verdict?`<span class="verdict">${VERDICTS[c.verdict]}</span>`:''}
-        <p>${set?`${set-moves.length} of ${set} brief sliders on target.`:'The brief has no style sliders set.'}</p>
+        <p>${!set?'The brief has no style sliders set.':placed(c)?`${set-moves.length} of ${set} brief sliders on target.`:'Sliders not placed yet.'}</p>
         ${moves.map(m=>`<div class="mv"><strong>${esc(m.from)} → ${esc(m.to)}</strong> · ${steps(m.n)}${noteTrack(c,m.i)}${m.quotes.map(q=>`<p class="q">“${esc(q)}”</p>`).join('')}</div>`).join('')}
         ${extra.length?`<p style="margin-top:8px">My words also point to:</p><ul>${extra.map(p=>`<li>more ${esc(side(p))}: <span class="q">“${esc(p.quote)}”</span></li>`).join('')}</ul>`:''}
         ${c.words.trim()?`<blockquote>${esc(c.words.trim())}</blockquote>`:''}
@@ -566,7 +570,7 @@ function noteText(){
     const {moves,extra}=review(c);
     out.push(`*${c.name}*${c.verdict?` — ${VERDICTS[c.verdict]}`:''}`);
     if(moves.length){out.push('Move:');for(const m of moves){out.push(`• ${m.from} → ${m.to}: ${steps(m.n)}`);for(const q of m.quotes)out.push(`   "${q}"`)}}
-    else if(set)out.push('All brief sliders on target.');
+    else if(set)out.push(placed(c)?'All brief sliders on target.':'Sliders not placed yet.');
     for(const p of extra)out.push(`• My words point to more ${side(p)}: "${p.quote}"`);
     if(c.words.trim())out.push(`My words: "${c.words.trim()}"`);
     out.push('');
@@ -580,7 +584,7 @@ $('#conceptFiles').addEventListener('change',async e=>{
     if(!f.type.startsWith('image/'))continue;
     if(check.concepts.length>=3){toast('Up to 3 concepts per round',true);break}
     const letter=[...'ABC'].find(l=>!check.concepts.some(c=>c.name===`Concept ${l}`))||'';
-    try{check.concepts.push({name:`Concept ${letter}`.trim(),src:await shrink(f),sliders:[...state.sliders],verdict:'',words:'',picks:[],sugg:[]})}catch{toast(`Could not read ${f.name}`,true)}
+    try{check.concepts.push({name:`Concept ${letter}`.trim(),src:await shrink(f),sliders:[...state.sliders],placed:false,verdict:'',words:'',picks:[],sugg:[]})}catch{toast(`Could not read ${f.name}`,true)}
   }
   e.target.value='';saveCheck();renderConcepts();renderNote();
 });
@@ -590,7 +594,7 @@ cf.addEventListener('submit',e=>e.preventDefault());
 cf.addEventListener('input',e=>{
   const t=e.target,sec=t.closest('[data-c]');if(!sec)return;
   const c=check.concepts[+sec.dataset.c];
-  if(t.dataset.cs!=null){const i=+t.dataset.cs;c.sliders[i]=+t.value;t.closest('.slider').classList.toggle('off',!!gapOf(c,i))}
+  if(t.dataset.cs!=null){const i=+t.dataset.cs;c.sliders[i]=+t.value;c.placed=true;sec.querySelector('[data-np]')?.remove();t.closest('.slider').classList.toggle('off',!!gapOf(c,i))}
   else if(t.dataset.cw!=null)c.words=t.value;
   else if(t.dataset.cn!=null)c.name=t.value;
   else if(t.dataset.cv!=null)c.verdict=t.value;
