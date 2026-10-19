@@ -58,14 +58,24 @@ Open the site with `?ai` (e.g. `https://briefer.adenaufal.com/?ai`) to show **AI
 Click **AI settings**, pick a provider, paste your key. Defaults:
 
 | Provider | Default model | Alternative |
-|---|---|---|
+| --- | --- | --- |
 | OpenAI | `gpt-5.6-sol` | `gpt-5.6-terra` |
-| Claude | `claude-opus-5` | `claude-sonnet-5` |
+| Claude | `claude-opus-5-5` | `claude-sonnet-5-5` |
 | Gemini | `gemini-3.1-pro-preview` | `gemini-3.7-flash` |
 | DeepSeek | `deepseek-v4-pro` | `deepseek-v4-flash` |
 
 The model field is free text, so any newer id works.
 The key lives in the browser's localStorage and passes through `/api/generate` only when **Generate with AI** is clicked.
+
+## Direction check
+
+Open the **Direction check** tab (`/#check`) when the designer sends concepts. One image per concept, up to 3.
+
+- Each concept gets the same nine sliders, starting at the brief's positions. Move them to where the concept actually sits. Rows 2+ steps from the brief are flagged; sliders left at 0 in the brief mean no preference and are never flagged.
+- **Find the axes** (optional, uses the AI settings key) sends the client's own feedback through `/api/generate` and gets back `{axis, toward, quote}` picks. A pick is dropped unless its quote appears word for word in the feedback, so the designer only ever reads the client's words and slider positions.
+- **Copy for WhatsApp** copies the revision note as plain text. **Download PDF** prints the note.
+
+Concepts autosave to localStorage under `briefer.check`, separate from the brief (`briefer`).
 
 ## Data
 

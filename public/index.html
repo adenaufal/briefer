@@ -55,7 +55,7 @@ img{max-width:100%;display:block}
 
 /* layout */
 .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;max-width:1280px;margin:0 auto;padding:32px 20px 96px}
-@media (max-width:900px){.app{grid-template-columns:1fr;padding-bottom:120px}.actions .ghost span{display:none}}
+@media (max-width:900px){.app{grid-template-columns:1fr;padding-bottom:120px}.actions .ghost span{display:none}.top{flex-wrap:wrap}}
 @media (max-width:560px){
   .top{flex-wrap:wrap;padding:12px 16px;gap:6px 8px}
   .brand{width:100%;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;row-gap:2px}
@@ -153,8 +153,45 @@ dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
 dialog .note{font-size:12.5px;color:var(--muted);margin:-6px 0 16px}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(0,0,0,.2);pointer-events:none}
 .toast.err{background:var(--danger)}
+[hidden]{display:none!important}
+
+/* view tabs */
+.tabs{display:flex;gap:2px;background:#ebebe7;border-radius:var(--radius);padding:3px}
+.tabs a{padding:5px 12px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* direction check */
+.status{font-size:14px;color:var(--muted);margin-bottom:14px}
+.status strong{color:var(--ink);font-weight:500}
+.concept-img{max-height:280px;width:auto;margin:0 auto 18px;border:1px solid var(--line);border-radius:6px}
+.form h2 input.cname{flex:1;min-width:0;border-color:transparent;padding:2px 6px;font-weight:600;font-size:17px}
+.form h2 input.cname:hover{border-color:var(--line-strong)}
+.form h2 .link{font-size:13px;font-weight:400}
+.rng{position:relative}
+.rng b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid var(--blue);border-radius:3px;background:#fff;pointer-events:none}
+.rng input{position:relative;z-index:1}
+.slider.off{background:#fdf3e1;border-radius:8px}
+.row-ai{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:-4px}
+.row-ai .hint{margin:0}
+.sugg{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.sugg div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;border:1px dashed var(--line-strong);border-radius:var(--radius);padding:7px 10px;background:#fff}
+.sugg div.kept{border-style:solid;border-color:var(--ink)}
+.sugg q{font-style:italic}
+.sugg .act{margin-left:auto;display:flex;gap:12px}
+.doc .cn{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:14px 0}
+.doc .cn figure img{object-fit:contain;background:#fafafa}
+.doc .verdict{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.doc .mv{padding:8px 0 4px}
+.doc .mv strong{font-weight:600}
+.doc .q{color:var(--muted);font-style:italic}
+.doc .track i.t{background:#fff;border:2px solid var(--blue)}
+.doc .track i.c{background:var(--ink)}
+.doc blockquote{margin:10px 0 0;padding-left:12px;border-left:2px solid var(--line-strong);white-space:pre-wrap}
+.doc .legend{display:flex;gap:16px;font-size:11.5px;color:var(--muted);margin-top:18px}
+@media (max-width:600px){.doc .cn{grid-template-columns:1fr}}
 
 /* print: only the document */
 @media print{
@@ -165,7 +202,7 @@ dialog .note{font-size:12.5px;color:var(--muted);margin:-6px 0 16px}
   .app{display:block;padding:0;max-width:none}
   .preview{position:static;max-height:none;overflow:visible}
   .doc{border:0;border-radius:0;padding:0}
-  .doc section,.doc figure,.doc .sl{break-inside:avoid}
+  .doc section,.doc figure,.doc .sl,.doc .cn{break-inside:avoid}
   .doc h2{break-after:avoid}
 }
 </style>
@@ -174,14 +211,16 @@ dialog .note{font-size:12.5px;color:var(--muted);margin:-6px 0 16px}
 
 <header class="top">
   <div class="brand">Briefer <small>Logo design brief</small> <a class="link" href="about" style="margin-left:10px;font-weight:400;font-size:13px">About</a></div>
+  <nav class="tabs" aria-label="Views"><a href="#brief">Brief</a><a href="#check">Direction check</a></nav>
   <div class="actions">
     <button type="button" class="btn ghost" id="btnAi" hidden>⚙ <span>AI settings</span></button>
     <button type="button" class="btn ghost" id="btnGen" hidden>✦ <span>Generate with AI</span></button>
+    <button type="button" class="btn" id="btnCopy" hidden>Copy for WhatsApp</button>
     <button type="button" class="btn" id="btnPdf">Download PDF</button>
   </div>
 </header>
 
-<main class="app">
+<main class="app" id="briefView">
   <form id="form" class="form" autocomplete="off" novalidate>
 
     <section>
@@ -222,6 +261,20 @@ dialog .note{font-size:12.5px;color:var(--muted);margin:-6px 0 16px}
   <aside class="preview"><article id="doc" class="doc"></article></aside>
 </main>
 
+<main class="app" id="checkView" hidden>
+  <form id="checkForm" class="form" autocomplete="off" novalidate>
+    <section>
+      <h2><span>✓</span>Concepts from the designer</h2>
+      <p class="status" id="briefStatus"></p>
+      <label class="drop">Add concept images · one image per concept, up to 3<input type="file" id="conceptFiles" accept="image/*" multiple></label>
+    </section>
+    <div id="concepts"></div>
+    <p class="foot">Saved in this browser as you type. <button type="button" class="link" id="btnCheckReset">Clear concepts</button></p>
+  </form>
+
+  <aside class="preview"><article id="note" class="doc"></article></aside>
+</main>
+
 <dialog id="dlg">
   <form method="dialog" id="aiForm">
     <h2>AI settings</h2>
@@ -229,7 +282,7 @@ dialog .note{font-size:12.5px;color:var(--muted);margin:-6px 0 16px}
     <label class="f"><span>Model</span><input type="text" id="model" list="models"></label>
     <datalist id="models"></datalist>
     <label class="f"><span>API key</span><input type="text" id="key" style="-webkit-text-security:disc" placeholder="Paste your key"></label>
-    <p class="note">The key stays in this browser. It is sent to the provider through this site's proxy only when you click Generate. Nothing is stored on the server.</p>
+    <p class="note">The key stays in this browser. It is sent to the provider through this site's proxy only when you click an AI button. Nothing is stored on the server.</p>
     <label class="f"><span>Brief language</span><select id="lang"><option value="English">English</option><option value="Bahasa Indonesia">Bahasa Indonesia</option></select></label>
     <div class="row"><button type="button" class="btn ghost" id="dlgCancel">Cancel</button><button type="submit" class="btn">Save</button></div>
   </form>
@@ -245,7 +298,7 @@ const DELIV=['Logo','Business card','Brand guide','Social media kit','Stationery
 const INDUSTRIES=['Accounting & Financial','Agriculture','Animals & Pets','Architectural','Art & Design','Attorney & Law','Automotive','Bar & Nightclub','Business & Consulting','Child Care','Cleaning & Maintenance','Communications','Community & Non-Profit','Computer','Construction','Cosmetics & Beauty','Dental','Education','Entertainment & The Arts','Environmental','Fashion','Floral','Food & Drink','Home Furnishing','Industrial','Internet','Landscaping','Medical & Pharmaceutical','Photography','Physical Fitness','Political','Real Estate & Mortgage','Religious','Restaurant','Retail','Security','Spa & Esthetics','Sport','Technology','Travel & Hotel','Wedding Service'];
 const PROVIDERS={
   openai:{label:'OpenAI',models:['gpt-5.6-sol','gpt-5.6-terra']},
-  anthropic:{label:'Claude (Anthropic)',models:['claude-opus-5','claude-sonnet-5']},
+  anthropic:{label:'Claude (Anthropic)',models:['claude-opus-5-5','claude-sonnet-5-5']},
   gemini:{label:'Gemini (Google)',models:['gemini-3.1-pro-preview','gemini-3.7-flash']},
   deepseek:{label:'DeepSeek',models:['deepseek-v4-pro','deepseek-v4-flash']},
 };
@@ -347,7 +400,7 @@ function render(){
 
 /* ---------- PDF ---------- */
 $('#btnPdf').addEventListener('click',()=>{
-  document.title=(state.name?`${state.name} - `:'')+'Logo design brief';
+  document.title=(state.name?`${state.name} - `:'')+(isCheck()?'Revision note':'Logo design brief');
   window.print();
   document.title='Briefer';
 });
@@ -416,7 +469,207 @@ $('#btnGen').addEventListener('click',async()=>{
   finally{b.disabled=false;b.innerHTML=old}
 });
 
-hydrate();render();
+/* ---------- direction check: place each concept on the brief's sliders ---------- */
+const VERDICTS={right:'Right direction',close:'Close, adjust',wrong:'Wrong direction'};
+const blankCheck=()=>({concepts:[]});
+let check=load('briefer.check',blankCheck());
+if(!Array.isArray(check.concepts))check.concepts=[];
+function saveCheck(){try{localStorage.setItem('briefer.check',JSON.stringify(check))}catch{toast('Could not autosave. Images may be too large for this browser.',true)}}
+
+const isCheck=()=>location.hash==='#check';
+const pct=v=>(v+5)*10;
+// Signed steps from where the concept sits to where the brief sits. 0 when on target or when the brief has no preference.
+const gapOf=(c,i)=>{const t=state.sliders[i],d=t-c.sliders[i];return t&&Math.abs(d)>=2?d:0};
+const side=p=>SLIDERS[p.axis][p.toward==='left'?0:1];
+// A pick only counts while its quote is still, word for word, in the client's feedback.
+const hasQuote=(c,q)=>!!q&&c.words.toLowerCase().includes(q.toLowerCase());
+const badge=(c,ci)=>(c.name.match(/^Concept\s+(\S)/i)||[])[1]||ci+1;
+const dateStr=()=>new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+
+function showView(){
+  const c=isCheck();
+  $('#briefView').hidden=c;$('#checkView').hidden=!c;
+  document.querySelectorAll('.tabs a').forEach(a=>{if((a.hash==='#check')===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('#btnGen').hidden=c||!AI_ON;
+  $('#btnAi').hidden=!(c||AI_ON);
+  $('#btnCopy').hidden=!c;
+  $('#btnPdf').classList.toggle('ghost',c);
+  if(c){renderConcepts();renderNote()}
+}
+window.addEventListener('hashchange',showView);
+
+function sliderRow(c,i){
+  const [l,r]=SLIDERS[i],t=state.sliders[i];
+  const mark=t?`<b style="left:calc(8px + (100% - 16px) * ${(t+5)/10})" title="Your brief"></b>`:'';
+  return `<div class="slider${gapOf(c,i)?' off':''}">${bird(l)}<span>${l}</span><div class="rng">${mark}<input type="range" min="-5" max="5" step="1" value="${c.sliders[i]}" data-cs="${i}" aria-label="${l} to ${r}"></div><span>${r}</span>${bird(r)}</div>`;
+}
+function suggHtml(c){
+  const kept=c.picks.map((p,k)=>hasQuote(c,p.quote)?`<div class="kept"><q>${esc(p.quote)}</q> → more ${esc(side(p))}<span class="act"><button type="button" class="link" data-unpick="${k}">Remove</button></span></div>`:'');
+  const open=c.sugg.map((p,k)=>`<div><q>${esc(p.quote)}</q> → more ${esc(side(p))}?<span class="act"><button type="button" class="link" data-keep="${k}">Keep</button><button type="button" class="link" data-ignore="${k}">Ignore</button></span></div>`);
+  const rows=[...kept,...open].join('');
+  return rows?`<div class="sugg">${rows}</div>`:'';
+}
+function renderConcepts(){
+  const set=state.sliders.filter(Boolean).length;
+  $('#briefStatus').innerHTML=set
+    ?`Comparing against your brief${state.name?` for <strong>${esc(state.name)}</strong>`:''}: ${set} of ${SLIDERS.length} style sliders set. The outlined square marks where your brief sits.`
+    :`Your brief has no style sliders set in this browser, so there is nothing to compare against yet. <a class="link" href="#brief">Fill in the brief</a> first.`;
+  $('#concepts').innerHTML=check.concepts.map((c,ci)=>`<section data-c="${ci}">
+    <h2><span>${esc(badge(c,ci))}</span><input type="text" class="cname" data-cn value="${esc(c.name)}" aria-label="Concept name"><button type="button" class="link" data-crm>Remove</button></h2>
+    <img class="concept-img" src="${c.src}" alt="">
+    <fieldset><legend>Is this the right direction?</legend><div class="chips">${Object.entries(VERDICTS).map(([k,v])=>`<label class="chip plain"><input type="radio" name="verdict${ci}" value="${k}" data-cv${c.verdict===k?' checked':''}>${v}</label>`).join('')}</div></fieldset>
+    <fieldset><legend>Where does this concept sit?</legend>
+      <p class="hint">Each handle starts at your brief. Move it to where this concept actually feels. Rows 2 or more steps away from the brief turn yellow.</p>
+      ${SLIDERS.map((_,i)=>sliderRow(c,i)).join('')}</fieldset>
+    <label class="f"><span>In your own words <em>(optional)</em></span><textarea data-cw rows="3" placeholder="What feels off? Write it the way you would say it in chat.">${esc(c.words)}</textarea></label>
+    <div class="row-ai"><button type="button" class="btn ghost" data-find>✦ Find the axes</button><span class="hint">AI points to the sliders your words mean. Your words stay as written.</span></div>
+    ${suggHtml(c)}
+  </section>`).join('');
+}
+
+function review(c){
+  const picks=c.picks.filter(p=>hasQuote(c,p.quote));
+  const moves=[],used=new Set();
+  SLIDERS.forEach(([l,r],i)=>{
+    const g=gapOf(c,i);if(!g)return;
+    const to=g>0?r:l,from=g>0?l:r;
+    const mine=picks.filter(p=>p.axis===i&&side(p)===to);mine.forEach(p=>used.add(p));
+    moves.push({i,from,to,n:Math.abs(g),quotes:mine.map(p=>p.quote)});
+  });
+  return {moves,extra:picks.filter(p=>!used.has(p))};
+}
+const steps=n=>`${n} step${n>1?'s':''}`;
+const noteTrack=(c,i)=>`<div class="sl">${bird(SLIDERS[i][0])}<span>${SLIDERS[i][0]}</span><div class="track"><i class="t" style="left:${pct(state.sliders[i])}%"></i><i class="c" style="left:${pct(c.sliders[i])}%"></i></div><span>${SLIDERS[i][1]}</span>${bird(SLIDERS[i][1])}</div>`;
+
+function renderNote(){
+  const doc=$('#note');
+  if(!check.concepts.length){doc.innerHTML='<p class="empty">Add the designer\'s concept images. Your revision note appears here.</p>';return}
+  const set=state.sliders.filter(Boolean).length;
+  doc.innerHTML=`<header><p class="kicker">Revision note</p><h1>${esc(state.name?`${state.name} — concept feedback`:'Concept feedback')}</h1><p class="meta">${esc(dateStr())}</p></header>
+    ${check.concepts.map(c=>{
+      const {moves,extra}=review(c);
+      return `<h2>${esc(c.name)}</h2><div class="cn"><figure><img src="${c.src}" alt=""></figure><div>
+        ${c.verdict?`<span class="verdict">${VERDICTS[c.verdict]}</span>`:''}
+        <p>${set?`${set-moves.length} of ${set} brief sliders on target.`:'The brief has no style sliders set.'}</p>
+        ${moves.map(m=>`<div class="mv"><strong>${esc(m.from)} → ${esc(m.to)}</strong> · ${steps(m.n)}${noteTrack(c,m.i)}${m.quotes.map(q=>`<p class="q">“${esc(q)}”</p>`).join('')}</div>`).join('')}
+        ${extra.length?`<p style="margin-top:8px">My words also point to:</p><ul>${extra.map(p=>`<li>more ${esc(side(p))}: <span class="q">“${esc(p.quote)}”</span></li>`).join('')}</ul>`:''}
+        ${c.words.trim()?`<blockquote>${esc(c.words.trim())}</blockquote>`:''}
+      </div></div>`;
+    }).join('')}
+    <p class="legend"><span>Outlined square: brief</span><span>Solid square: this concept</span></p>`;
+}
+
+function noteText(){
+  const set=state.sliders.filter(Boolean).length;
+  const out=[`*Revision note${state.name?` — ${state.name}`:''}*`,dateStr(),''];
+  for(const c of check.concepts){
+    const {moves,extra}=review(c);
+    out.push(`*${c.name}*${c.verdict?` — ${VERDICTS[c.verdict]}`:''}`);
+    if(moves.length){out.push('Move:');for(const m of moves){out.push(`• ${m.from} → ${m.to}: ${steps(m.n)}`);for(const q of m.quotes)out.push(`   "${q}"`)}}
+    else if(set)out.push('All brief sliders on target.');
+    for(const p of extra)out.push(`• My words point to more ${side(p)}: "${p.quote}"`);
+    if(c.words.trim())out.push(`My words: "${c.words.trim()}"`);
+    out.push('');
+  }
+  out.push('Steps are on the brief\'s −5 to +5 style sliders.');
+  return out.join('\n');
+}
+
+$('#conceptFiles').addEventListener('change',async e=>{
+  for(const f of e.target.files){
+    if(!f.type.startsWith('image/'))continue;
+    if(check.concepts.length>=3){toast('Up to 3 concepts per round',true);break}
+    const letter=[...'ABC'].find(l=>!check.concepts.some(c=>c.name===`Concept ${l}`))||'';
+    try{check.concepts.push({name:`Concept ${letter}`.trim(),src:await shrink(f),sliders:[...state.sliders],verdict:'',words:'',picks:[],sugg:[]})}catch{toast(`Could not read ${f.name}`,true)}
+  }
+  e.target.value='';saveCheck();renderConcepts();renderNote();
+});
+
+const cf=$('#checkForm');
+cf.addEventListener('submit',e=>e.preventDefault());
+cf.addEventListener('input',e=>{
+  const t=e.target,sec=t.closest('[data-c]');if(!sec)return;
+  const c=check.concepts[+sec.dataset.c];
+  if(t.dataset.cs!=null){const i=+t.dataset.cs;c.sliders[i]=+t.value;t.closest('.slider').classList.toggle('off',!!gapOf(c,i))}
+  else if(t.dataset.cw!=null)c.words=t.value;
+  else if(t.dataset.cn!=null)c.name=t.value;
+  else if(t.dataset.cv!=null)c.verdict=t.value;
+  else return;
+  saveCheck();renderNote();
+});
+cf.addEventListener('click',e=>{
+  const b=e.target.closest('button'),sec=b&&b.closest('[data-c]');if(!sec)return;
+  const ci=+sec.dataset.c,c=check.concepts[ci];
+  if(b.hasAttribute('data-find')){findAxes(c,b);return}
+  if(b.hasAttribute('data-crm')){if(!confirm(`Remove ${c.name}?`))return;check.concepts.splice(ci,1)}
+  else if(b.dataset.keep!=null)c.picks.push(...c.sugg.splice(+b.dataset.keep,1));
+  else if(b.dataset.ignore!=null)c.sugg.splice(+b.dataset.ignore,1);
+  else if(b.dataset.unpick!=null)c.picks.splice(+b.dataset.unpick,1);
+  else return;
+  saveCheck();renderConcepts();renderNote();
+});
+$('#btnCheckReset').addEventListener('click',()=>{
+  if(!confirm('Clear all concepts and feedback?'))return;
+  check=blankCheck();saveCheck();renderConcepts();renderNote();
+});
+$('#btnCopy').addEventListener('click',async()=>{
+  if(!check.concepts.length){toast('Add a concept first',true);return}
+  const t=noteText();
+  try{await navigator.clipboard.writeText(t)}
+  catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+  toast('Copied. Paste it in your chat with the designer.');
+});
+
+/* ---------- find the axes: AI points, the client's words stay ---------- */
+const CHECK_SYSTEM=`You read a client's feedback on one logo concept and point to the style axes it refers to. You never explain, rewrite, summarize or translate the client's words.
+Axes (index: left word – right word):
+${SLIDERS.map((p,i)=>`${i}: ${p[0]} – ${p[1]}`).join('\n')}
+Return ONLY a JSON object, no markdown, no commentary: {"picks":[{"axis":<0-8>,"toward":"left" or "right","quote":"<words copied from the feedback>"}]}
+Rules:
+- "quote" is copied character for character from the feedback: the shortest phrase that carries the meaning. Never paraphrase or translate it.
+- "toward" is where the client wants the next version to move. Example: "too stiff" on Playful – Serious means "left" (more Playful).
+- Include an axis only when the words clearly point to it. At most one pick per axis. If nothing maps clearly, return {"picks":[]}.
+- The feedback may be in Indonesian or English and may use slang.`;
+
+function checkPrompt(c){
+  const pos=a=>SLIDERS.map((p,i)=>`${i}: ${p[0]} – ${p[1]}: ${a[i]>0?'+':''}${a[i]}`).join('\n');
+  return `Brief positions (-5 = fully the left word, +5 = fully the right word, 0 = no preference):
+${pos(state.sliders)}
+
+Where the client placed this concept:
+${pos(c.sliders)}
+
+Client feedback on this concept:
+"""
+${c.words}
+"""`;
+}
+async function findAxes(c,b){
+  if(!c.words.trim()){toast('Write your feedback first',true);return}
+  if(!ai.key){toast('Add your API key first',true);openDlg();return}
+  b.disabled=true;const old=b.innerHTML;b.innerHTML='Finding…';
+  try{
+    const r=await fetch('/api/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({provider:ai.provider,model:ai.model,apiKey:ai.key,system:CHECK_SYSTEM,user:checkPrompt(c)})});
+    const j=await r.json().catch(()=>({error:`HTTP ${r.status}`}));
+    if(!r.ok)throw new Error(j.error||`HTTP ${r.status}`);
+    const raw=parseJson(j.text).picks;
+    const seen=new Set(c.picks.map(p=>`${p.axis}:${p.toward}`));
+    let notQuoted=0;const fresh=[];
+    for(const p of Array.isArray(raw)?raw:[]){
+      if(!Number.isInteger(p?.axis)||!SLIDERS[p.axis]||(p.toward!=='left'&&p.toward!=='right'))continue;
+      const quote=String(p.quote??'').trim();
+      if(!hasQuote(c,quote)){notQuoted++;continue}
+      const k=`${p.axis}:${p.toward}`;if(seen.has(k))continue;
+      seen.add(k);fresh.push({axis:p.axis,toward:p.toward,quote});
+    }
+    c.sugg=fresh;saveCheck();renderConcepts();renderNote();
+    const dropped=notQuoted?` Dropped ${notQuoted} that did not quote your words exactly.`:'';
+    toast((fresh.length?`${fresh.length} suggestion${fresh.length>1?'s':''}. Keep the ones that fit.`:'No clear axis in these words.')+dropped);
+  }catch(e){toast(`AI failed: ${e.message}`,true)}
+  finally{b.disabled=false;b.innerHTML=old}
+}
+
+hydrate();render();showView();
 </script>
 </body>
 </html>
