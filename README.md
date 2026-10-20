@@ -58,7 +58,7 @@ Open the site with `?ai` (e.g. `https://briefer.adenaufal.com/?ai`) to show **AI
 Click **AI settings**, pick a provider, paste your key. Defaults:
 
 | Provider | Default model | Alternative |
-|---|---|---|
+| --- | --- | --- |
 | OpenAI | `gpt-5.6-sol` | `gpt-5.6-terra` |
 | Claude | `claude-opus-5` | `claude-sonnet-5` |
 | Gemini | `gemini-3.1-pro-preview` | `gemini-3.7-flash` |
