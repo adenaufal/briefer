@@ -3,7 +3,7 @@
 Client fills in a form, drags style sliders, gets a designer-ready logo brief as PDF.
 Optional: an AI model (your own key) rewrites the raw answers into a structured brief.
 
-Modeled on the 99designs logo contest brief: background, colors, 7 style sliders, inspiration, deliverables.
+Modeled on the 99designs logo contest brief: background, colors, style sliders (nine here), inspiration, deliverables.
 
 Live at [briefer.adenaufal.com](https://briefer.adenaufal.com).
 
@@ -19,7 +19,7 @@ briefer/
 │   └── robots.txt, sitemap.xml
 ├── functions/
 │   └── api/generate.js      # Pages Function: POST /api/generate (BYOK AI proxy)
-├── reference/               # Saved web pages used as design reference (not deployed)
+├── reference/               # Saved web pages used as design reference (not deployed, not in git)
 ├── package.json             # wrangler dev/deploy scripts
 └── README.md
 ```
@@ -48,7 +48,7 @@ npx wrangler login
 npm run deploy
 ```
 
-Option B — Git: push this folder to GitHub, then in Cloudflare Dashboard → Workers & Pages → Create → Pages → connect the repo.
+Option B — Git: push this folder to GitLab, then in Cloudflare Dashboard → Workers & Pages → Create → Pages → connect the repo.
 Build command: leave empty. Build output directory: `public`. The `functions/` folder is picked up automatically.
 
 ## BYOK AI (optional polish step)
