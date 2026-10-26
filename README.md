@@ -17,19 +17,15 @@ briefer/
 │   ├── birds/               # One illustration per style-slider pole (18 PNGs)
 │   ├── og.png, ade.jpg      # Social card & author avatar
 │   └── robots.txt, sitemap.xml
-├── functions/
-│   └── api/generate.js      # Pages Function: POST /api/generate (BYOK AI proxy)
-├── reference/               # Saved web pages used as design reference (not deployed)
+├── reference/               # Saved web pages used as design reference (not deployed, not in git)
 ├── package.json             # wrangler dev/deploy scripts
 └── README.md
 ```
 
-The `public/` and root-level `functions/` layout is the Cloudflare Pages convention — `functions/` is picked up automatically at deploy time.
-
 ## Stack
 
-- `public/index.html` — the whole app. No build step, no framework.
-- `functions/api/generate.js` — Cloudflare Pages Function. Proxies one request to OpenAI / Anthropic / Gemini / DeepSeek with the key the user pasted. Stores nothing.
+- `public/index.html` — the whole app. No build step, no framework, no server code.
+- AI calls go from the browser straight to OpenAI / Anthropic / Gemini / DeepSeek with the key the user pasted. There is no Briefer server in between.
 - PDF = the browser's own print dialog ("Save as PDF"). Vector text, images embedded.
 
 ## Run locally
@@ -48,8 +44,8 @@ npx wrangler login
 npm run deploy
 ```
 
-Option B — Git: push this folder to GitHub, then in Cloudflare Dashboard → Workers & Pages → Create → Pages → connect the repo.
-Build command: leave empty. Build output directory: `public`. The `functions/` folder is picked up automatically.
+Option B — Git: push this folder to a Git host, then in Cloudflare Dashboard → Workers & Pages → Create → Pages → connect the repo.
+Build command: leave empty. Build output directory: `public`.
 
 ## BYOK AI (optional polish step)
 
@@ -65,8 +61,16 @@ Click **AI settings**, pick a provider, paste your key. Defaults:
 | DeepSeek | `deepseek-v4-pro` | `deepseek-v4-flash` |
 
 The model field is free text, so any newer id works.
-The key lives in the browser's localStorage and passes through `/api/generate` only when **Generate with AI** is clicked.
+
+### Where your key goes
+
+- The key is saved in this browser's localStorage (`briefer.ai`) and nowhere else.
+- When you click **Generate with AI**, the browser sends the request straight to the provider's API. All four providers accept browser calls (CORS); Anthropic needs the `anthropic-dangerous-direct-browser-access: true` header, which the app sends.
+- You can verify it: open DevTools → Network, click **Generate with AI**, and the only request carrying your key goes to the provider's domain.
+- Use a key with a spending limit, and delete it from AI settings when you are done.
+
+Until 26 October 2026 the call went through a Cloudflare Pages Function at `/api/generate`. A course reviewer pointed out that users could not check whether that proxy kept their key, so the proxy was removed and the browser now calls the provider directly.
 
 ## Data
 
-Form answers and uploaded images autosave to localStorage. Images are resized to max 1200 px before saving. **Clear form** wipes everything. Nothing reaches the server — the API function stores nothing.
+Form answers and uploaded images autosave to localStorage. Images are resized to max 1200 px before saving. **Clear form** wipes everything. Nothing reaches a Briefer server: the site is static files.
