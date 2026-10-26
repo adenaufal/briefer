@@ -52,15 +52,21 @@ img{max-width:100%;display:block}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .btn.ghost:hover{background:#fff;opacity:1}
 .link{border:0;background:none;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+/* one line under the bar that says what the current view is for; testers asked "ini website apa?" (26 Oct 2026) */
+.intro{max-width:1280px;margin:0 auto;padding:20px 20px 0;color:var(--muted);font-size:14px}
+.intro strong{color:var(--ink);font-weight:600}
+.intro a{color:inherit}
 
 /* layout */
-.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;max-width:1280px;margin:0 auto;padding:32px 20px 96px}
-@media (max-width:900px){.app{grid-template-columns:1fr;padding-bottom:120px}.actions .ghost span{display:none}.top{flex-wrap:wrap}}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;max-width:1280px;margin:0 auto;padding:20px 20px 96px}
+@media (max-width:900px){.app{grid-template-columns:1fr;padding-bottom:120px}.actions .ghost span{display:none}.top{flex-wrap:wrap}.brand small{display:none}}
+/* phone: brand and buttons share the first row, the two views become a full-width switch below */
 @media (max-width:560px){
-  .top{flex-wrap:wrap;padding:12px 16px;gap:6px 8px}
-  .brand{width:100%;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;row-gap:2px}
-  .brand small{margin-left:0}
-  .actions{width:100%;justify-content:flex-end}
+  .top{flex-wrap:wrap;padding:10px 16px;gap:8px}
+  .tabs{order:3;width:100%}
+  .tabs a{flex:1;text-align:center}
+  body[data-view=check] .top .wide{display:none}
+  .intro{padding:14px 16px 0}
 }
 
 /* form */
@@ -199,7 +205,7 @@ dialog .note{font-size:12.5px;color:var(--muted);margin:-6px 0 16px}
   @page{size:A4;margin:16mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
-  .top,.form,.toast,dialog{display:none!important}
+  .top,.intro,.form,.toast,dialog{display:none!important}
   .app{display:block;padding:0;max-width:none}
   .preview{position:static;max-height:none;overflow:visible}
   .doc{border:0;border-radius:0;padding:0}
@@ -216,10 +222,11 @@ dialog .note{font-size:12.5px;color:var(--muted);margin:-6px 0 16px}
   <div class="actions">
     <button type="button" class="btn ghost" id="btnAi" hidden>⚙ <span>AI settings</span></button>
     <button type="button" class="btn ghost" id="btnGen" hidden>✦ <span>Generate with AI</span></button>
-    <button type="button" class="btn" id="btnCopy" hidden>Copy for WhatsApp</button>
-    <button type="button" class="btn" id="btnPdf">Download PDF</button>
+    <button type="button" class="btn" id="btnCopy" title="Copy for WhatsApp" hidden>Copy<span class="wide"> for WhatsApp</span></button>
+    <button type="button" class="btn" id="btnPdf" title="Download PDF"><span class="wide">Download </span>PDF</button>
   </div>
 </header>
+<p class="intro" id="intro"></p>
 
 <main class="app" id="briefView">
   <form id="form" class="form" autocomplete="off" novalidate>
@@ -507,8 +514,14 @@ const hasQuote=(c,q)=>!!q&&c.words.toLowerCase().includes(q.toLowerCase());
 const badge=(c,ci)=>(c.name.match(/^Concept\s+(\S)/i)||[])[1]||ci+1;
 const dateStr=()=>new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
 
+const INTRO={
+  brief:'<strong>Briefer</strong> helps you tell a logo designer what you want. <strong>Step&nbsp;1:</strong> fill in this brief and download it as a PDF. <strong>Step&nbsp;2:</strong> when the designer sends concepts, check them in <a href="#check">Direction check</a>.',
+  check:'<strong>Step&nbsp;2 · Direction check.</strong> Place each concept from your designer on the same nine sliders as your brief, add your own words, and send the revision note. No brief yet? <a href="#brief">Start with step&nbsp;1</a>.',
+};
 function showView(){
   const c=isCheck();
+  document.body.dataset.view=c?'check':'brief';
+  $('#intro').innerHTML=INTRO[c?'check':'brief'];
   $('#briefView').hidden=c;$('#checkView').hidden=!c;
   document.querySelectorAll('.tabs a').forEach(a=>{if((a.hash==='#check')===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#btnGen').hidden=c||!AI_ON;
